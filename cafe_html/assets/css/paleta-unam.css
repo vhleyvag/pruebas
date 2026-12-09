@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Paleta universitaria para el diseño "cafe" (tema Business Casual)
+   Etapa 1: SOLO colores. No cambia tipografía, tamaños ni distribución.
+   Versión 1.1 (2026-12-09): menú, subtítulo y botón principal reforzados
+   con !important porque la plantilla de Bootstrap Studio fija esos colores.
+   Sustituye:
+     Primario  #e6a756 (caramelo)      → Oro UNAM       #d59f0f
+     Secundario #2f170f (café oscuro)  → Azul profundo  #00264d
+     Velo café rgba(47,23,15,.65)      → Velo azul      rgba(0,38,77,.72)
+     Crema #f6e1c5 (bg/text-faded)     → Marfil #f8f3e6 / Oro claro #f3de9e
+   ========================================================================== */
+
+:root {
+  --bs-primary: #d59f0f;
+  --bs-primary-rgb: 213, 159, 15;
+  --bs-secondary: #00264d;
+  --bs-secondary-rgb: 0, 38, 77;
+  --bs-link-color: #003d79;
+  --bs-link-color-rgb: 0, 61, 121;
+  --bs-link-hover-color: #00264d;
+  --bs-link-hover-color-rgb: 0, 38, 77;
+}
+
+/* Fondo general: velo azul sobre la fotografía */
+
+body {
+  background-image: linear-gradient(rgba(0, 38, 77, 0.72), rgba(0, 38, 77, 0.72)), url("../../assets/img/bg.jpg") !important;
+}
+
+/* Tonos claros */
+
+.text-faded {
+  color: #f3de9e;
+}
+
+.bg-faded {
+  background-color: #f8f3e6;
+}
+
+/* Color principal fijado por la plantilla de Bootstrap Studio */
+
+.text-primary {
+  color: #d59f0f !important;
+}
+
+/* Sobre fondo claro el oro se oscurece para conservar la legibilidad */
+
+.bg-faded .text-primary, .cta-inner .text-primary {
+  color: #8a6500 !important;
+}
+
+/* Barra de navegación */
+
+#mainNav, #mainNav.bg-dark {
+  background-color: rgba(0, 38, 77, 0.92) !important;
+}
+
+#mainNav .navbar-brand {
+  color: #d59f0f;
+}
+
+#mainNav .navbar-nav .nav-item .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#mainNav .navbar-nav .nav-item.active .nav-link, #mainNav .navbar-nav .nav-item .nav-link.active {
+  color: #d59f0f;
+}
+
+@media (min-width: 992px) {
+  #mainNav .navbar-nav .nav-item .nav-link:hover {
+    color: #f3de9e;
+  }
+}
+
+@media (min-width: 992px) {
+  #mainNav .navbar-nav .nav-item.active .nav-link:hover {
+    color: #d59f0f;
+  }
+}
+
+/* Botones */
+
+.btn-primary {
+  --bs-btn-color: #00264d;
+  --bs-btn-bg: #d59f0f;
+  --bs-btn-border-color: #d59f0f;
+  --bs-btn-hover-color: #00264d;
+  --bs-btn-hover-bg: #e2b43d;
+  --bs-btn-hover-border-color: #e2b43d;
+  --bs-btn-focus-shadow-rgb: 213, 159, 15;
+  --bs-btn-active-color: #00264d;
+  --bs-btn-active-bg: #b8890b;
+  --bs-btn-active-border-color: #b8890b;
+  --bs-btn-disabled-color: #00264d;
+  --bs-btn-disabled-bg: #d59f0f;
+  --bs-btn-disabled-border-color: #d59f0f;
+}
+
+.btn-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #00264d;
+  --bs-btn-border-color: #00264d;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #003d79;
+  --bs-btn-hover-border-color: #003d79;
+  --bs-btn-focus-shadow-rgb: 0, 61, 121;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #001c3a;
+  --bs-btn-active-border-color: #001c3a;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #00264d;
+  --bs-btn-disabled-border-color: #00264d;
+}
+
+.btn {
+  box-shadow: 0px 3px 3px 0px rgba(0, 38, 77, 0.12);
+}
+
+/* La plantilla fija el color del botón principal: se refuerza */
+
+.btn-primary {
+  background-color: #d59f0f !important;
+  border-color: #d59f0f !important;
+  color: #00264d !important;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #e2b43d !important;
+  border-color: #e2b43d !important;
+  color: #00264d !important;
+}
+
+.btn-primary:active {
+  background-color: #b8890b !important;
+  border-color: #b8890b !important;
+}
+
+/* Banda de llamada a la acción */
+
+.cta {
+  background-color: rgba(213, 159, 15, 0.9);
+}
+
+.cta .cta-inner:before {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Pie de página */
+
+.footer {
+  background-color: rgba(0, 38, 77, 0.92);
+}
+
+/* Horario (página Store) */
+
+.list-hours .list-hours-item {
+  border-bottom-color: rgba(0, 61, 121, 0.35);
+}
+
+.list-hours .list-hours-item.today {
+  color: #8a6500;
+}
+

@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Paleta universitaria para el diseño "Stylish" (tema Stylish Portfolio)
+   Etapa 1: SOLO colores. No cambia tipografía, tamaños ni distribución.
+   Versión 1.0 (2026-12-09). Las reglas con !important vencen los colores
+   que la plantilla de Bootstrap Studio fija directamente.
+   Sustituye:
+     Primario   #1d809f (azul petróleo) → Azul UNAM      #003d79
+     Secundario #ecb807 (amarillo)      → Oro UNAM       #d59f0f
+     Gris #343a40 (menú, botones)       → Azul profundo  #00264d
+     bg-light #f8f9fa                   → Marfil         #f8f3e6
+   Contraste (WCAG): blanco/azul 10.8 · oro/azul 4.5 · oro oscuro/marfil 4.8
+   ========================================================================== */
+
+:root {
+  --bs-primary: #003d79;
+  --bs-primary-rgb: 0, 61, 121;
+  --bs-secondary: #d59f0f;
+  --bs-secondary-rgb: 213, 159, 15;
+  --bs-link-color: #003d79;
+  --bs-link-color-rgb: 0, 61, 121;
+  --bs-link-hover-color: #00264d;
+  --bs-link-hover-color-rgb: 0, 38, 77;
+}
+
+/* Utilidades de color fijadas por la plantilla */
+
+.bg-primary {
+  background-color: #003d79 !important;
+}
+
+.bg-light {
+  background-color: #f8f3e6 !important;
+}
+
+.text-primary {
+  color: #003d79 !important;
+}
+
+.text-secondary {
+  color: #d59f0f !important;
+}
+
+.text-faded {
+  color: #e6eef8;
+}
+
+/* Sobre fondos claros el oro se oscurece para conservar la legibilidad */
+
+.bg-light .text-secondary, #portfolio .text-secondary, .masthead .text-secondary, .callout .text-secondary {
+  color: #8a6500 !important;
+}
+
+::selection {
+  background-color: #f3de9e;
+  color: #00264d;
+}
+
+/* Menú lateral */
+
+#sidebar-wrapper {
+  background: #00264d !important;
+}
+
+.sidebar-nav li.sidebar-brand {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.sidebar-nav li.sidebar-brand a, .sidebar-nav li.sidebar-brand a:hover {
+  color: #d59f0f !important;
+}
+
+.sidebar-nav li a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.sidebar-nav li a:hover {
+  background: rgba(213, 159, 15, 0.18);
+  color: #f3de9e !important;
+}
+
+.sidebar-nav li a:active, .sidebar-nav li a:focus {
+  color: #f3de9e;
+}
+
+/* Botón que abre el menú y botón para subir */
+
+.menu-toggle, .scroll-to-top {
+  background: rgba(0, 38, 77, 0.75) !important;
+  color: #fff !important;
+}
+
+.menu-toggle:hover, .menu-toggle:focus, .scroll-to-top:hover, .scroll-to-top:focus {
+  background: #003d79 !important;
+  color: #f3de9e !important;
+}
+
+/* Portada (masthead) y banda de llamada (callout) */
+
+.masthead h1, .masthead h2, .callout h2 {
+  color: #00264d;
+}
+
+.masthead h3, .masthead h3 em {
+  color: #003d79;
+}
+
+.callout h2 em {
+  color: #8a6500;
+}
+
+/* Encabezados de sección: antetítulo en oro */
+
+.content-section-heading h3 {
+  color: #d59f0f;
+}
+
+#portfolio .content-section-heading h3, .bg-light .content-section-heading h3 {
+  color: #8a6500;
+}
+
+#portfolio .content-section-heading h2 {
+  color: #00264d;
+}
+
+/* Botones */
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #003d79;
+  --bs-btn-border-color: #003d79;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #00264d;
+  --bs-btn-hover-border-color: #00264d;
+  --bs-btn-focus-shadow-rgb: 0, 61, 121;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #001c3a;
+  --bs-btn-active-border-color: #001c3a;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #003d79;
+  --bs-btn-disabled-border-color: #003d79;
+}
+
+.btn-primary {
+  background-color: #003d79 !important;
+  border-color: #003d79 !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #00264d !important;
+  border-color: #00264d !important;
+  color: #fff !important;
+}
+
+.btn-primary:active {
+  background-color: #001c3a !important;
+  border-color: #001c3a !important;
+}
+
+.btn-dark {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #00264d;
+  --bs-btn-border-color: #00264d;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #001c3a;
+  --bs-btn-hover-border-color: #001c3a;
+  --bs-btn-focus-shadow-rgb: 0, 38, 77;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #001c3a;
+  --bs-btn-active-border-color: #001c3a;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #00264d;
+  --bs-btn-disabled-border-color: #00264d;
+}
+
+.btn-light {
+  --bs-btn-color: #003d79;
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: #00264d;
+  --bs-btn-hover-bg: #f3de9e;
+  --bs-btn-hover-border-color: #f3de9e;
+  --bs-btn-focus-shadow-rgb: 243, 222, 158;
+  --bs-btn-active-color: #00264d;
+  --bs-btn-active-bg: #e2b43d;
+  --bs-btn-active-border-color: #e2b43d;
+  --bs-btn-disabled-color: #003d79;
+  --bs-btn-disabled-bg: #fff;
+  --bs-btn-disabled-border-color: #fff;
+}
+
+.btn-secondary {
+  --bs-btn-color: #00264d;
+  --bs-btn-bg: #d59f0f;
+  --bs-btn-border-color: #d59f0f;
+  --bs-btn-hover-color: #00264d;
+  --bs-btn-hover-bg: #e2b43d;
+  --bs-btn-hover-border-color: #e2b43d;
+  --bs-btn-focus-shadow-rgb: 213, 159, 15;
+  --bs-btn-active-color: #00264d;
+  --bs-btn-active-bg: #b8890b;
+  --bs-btn-active-border-color: #b8890b;
+  --bs-btn-disabled-color: #00264d;
+  --bs-btn-disabled-bg: #d59f0f;
+  --bs-btn-disabled-border-color: #d59f0f;
+}
+
+/* Íconos de servicios: círculo blanco con anillo de oro */
+
+.service-icon {
+  background-color: #fff !important;
+  color: #003d79 !important;
+  box-shadow: 0 0 0 4px rgba(213, 159, 15, 0.85);
+}
+
+/* Portafolio: velo azul al pasar el cursor */
+
+.portfolio-item .caption {
+  background-color: rgba(0, 38, 77, 0.25);
+}
+
+.portfolio-item:hover .caption {
+  background-color: rgba(0, 61, 121, 0.9) !important;
+}
+
+.portfolio-item .caption .caption-content h2, .portfolio-item .caption .caption-content h3 {
+  color: #fff;
+}
+
+.portfolio-item .caption .caption-content p {
+  color: #f3de9e;
+}
+
+/* Pie de página */
+
+.footer {
+  background-color: #f8f3e6;
+  color: #4f5874;
+}
+
+.social-link {
+  background-color: #003d79 !important;
+  color: #fff !important;
+}
+
+.social-link:hover {
+  background-color: #d59f0f !important;
+  color: #00264d !important;
+}
+
