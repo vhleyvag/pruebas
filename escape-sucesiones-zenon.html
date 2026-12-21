@@ -109,6 +109,7 @@
 .er-interactiva{border-left:4px solid var(--accent-mid)}
 .er-derivada{margin-top:10px;padding:10px 12px;background:var(--gold-soft);border-radius:8px}
 .er-derivada p{margin:0 0 4px;font-weight:600}
+#er-abierta:focus,#er-fb-a:focus{outline:none}
 .er-interactiva .er-prep{margin:0 6px 6px 0;vertical-align:middle}
 .er-candado-lab p{margin:0}
 .er-resuelta{position:relative;opacity:.85}
@@ -6778,18 +6779,29 @@ window.ARRANCAR_SFN008 = function () {
       if (f === 'A') {
         E.respA[i] = leerEtapaA(); E.fase[i] = true; guardar();
         escena(i);
-        var a = $('#er-fb-a'); if (a) { a.setAttribute('tabindex', '-1'); a.focus(); a.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        var a = $('#er-fb-a'); if (a) mostrarArriba(a);
         return;
       }
       E.abiertos[i] = true; guardar(); pintarBarra(); pintarMapa();
       $('#er-form').remove(); $('#er-fb').remove(); $('#er-pistas').remove();
       $('#er-escena article').insertAdjacentHTML('beforeend', descubreHTML(i));
-      $('#er-sigue').focus();
+      mostrarArriba($('#er-abierta'));
     });
+  }
+  /* Lleva un mensaje al borde superior de la pantalla, debajo de la barra fija,
+     para que se lea desde su inicio (y, al abrir una puerta, también «Lo que descubrieron»). */
+  function mostrarArriba(el) {
+    if (!el) return;
+    el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+    var barra = $('.er-barra'), alto = barra ? barra.getBoundingClientRect().height : 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - alto - 12;
+    var suave = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.scrollTo({ top: Math.max(0, y), behavior: suave ? 'smooth' : 'auto' });
   }
   function descubreHTML(i) {
     var c = PUERTAS[i];
-    return '<div class="er-fb er-bien"><span class="er-letra">' + c.letra + '</span><b>¡Puerta abierta!</b> Obtuvieron la letra <b>' + c.letra + '</b>.</div>' +
+    return '<div class="er-fb er-bien" id="er-abierta"><span class="er-letra">' + c.letra + '</span><b>¡Puerta abierta!</b> Obtuvieron la letra <b>' + c.letra + '</b>.</div>' +
       '<div class="er-descubre"><h3>Lo que descubrieron</h3><p>' + c.descubre + '</p></div>' +
       '<div class="er-acciones"><button type="button" class="er-btn er-oro" id="er-sigue">' + (i < 5 ? 'Ir a la puerta ' + (i + 2) + ' →' : 'Ir a la salida →') + '</button></div>';
   }
