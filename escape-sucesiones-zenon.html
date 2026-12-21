@@ -6875,7 +6875,17 @@ window.ARRANCAR_SFN008 = function () {
     pintarBarra(); tic(); window.scrollTo(0, 0);
   }
   function respaldo(txt) { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
-  function entrar() { $('#er-portada').classList.add('er-oculto'); $('#er-juego').classList.remove('er-oculto'); pintarBarra(); escena(E.actual || 0); }
+  /* Al entrar, la portada desaparece pero el navegador conserva el desplazamiento
+     (en el celular el botón «Entrar» queda abajo): se vuelve al inicio de la página
+     y se cierra el teclado del campo del nombre. */
+  function alInicio() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var raiz = document.documentElement, antes = raiz.style.scrollBehavior;
+    raiz.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    raiz.style.scrollBehavior = antes;
+  }
+  function entrar() { $('#er-portada').classList.add('er-oculto'); $('#er-juego').classList.remove('er-oculto'); pintarBarra(); escena(E.actual || 0); alInicio(); }
 
   /* ---------- arranque ---------- */
   E = cargar();
